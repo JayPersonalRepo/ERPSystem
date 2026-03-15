@@ -1,0 +1,40 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="logo">
+        <span class="material-icons text-primary">layers</span>
+        <h2>Nexus ERP</h2>
+      </div>
+      <p class="subtitle">Sign in to your account</p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form">
+      <div class="alert alert-danger" *ngIf="errorMsg">
+        <span class="material-icons">error_outline</span>
+        <span>{{errorMsg}}</span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="email">Email address</label>
+        <input type="email" id="email" formControlName="email" class="form-control" placeholder="admin@erp.com">
+      </div>
+
+      <div class="form-group">
+        <div class="flex justify-between items-center mb-1">
+          <label class="form-label" for="password" style="margin-bottom: 0;">Password</label>
+          <a href="#" class="forgot-link text-primary text-sm">Forgot password?</a>
+        </div>
+        <input type="password" id="password" formControlName="password" class="form-control" placeholder="admin123">
+      </div>
+
+      <button type="submit" class="btn btn-primary w-full mt-4 login-btn" [disabled]="loginForm.invalid || isLoading">
+        <span *ngIf="isLoading" class="spinner"></span>
+        <span>{{ isLoading ? 'Signing in...' : 'Sign In' }}</span>
+      </button>
+    </form>
+    
+    <div class="auth-footer">
+      <p>Use <strong>admin123</strong> as password to login.</p>
+    </div>
+  </div>
+</div>

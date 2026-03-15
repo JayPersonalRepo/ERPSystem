@@ -1,0 +1,154 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Warehouses</h1>
+    <p class="page-subtitle">Manage warehouse locations and storage capacity.</p>
+  </div>
+  <div class="flex gap-2">
+    <button class="btn btn-secondary" (click)="exportToExcel()">
+      <span class="material-icons">download</span> Export Excel
+    </button>
+    <button class="btn btn-primary" (click)="openAddModal()">
+      <span class="material-icons">domain_add</span> Add Warehouse
+    </button>
+  </div>
+</div>
+
+<app-card>
+  <div card-header class="flex justify-between items-center w-full gap-4">
+    <div class="search-box">
+      <span class="material-icons search-icon text-muted">search</span>
+      <input type="text" class="form-control" placeholder="Search by name or location..." 
+             [(ngModel)]="searchTerm" (ngModelChange)="applyFilters()">
+    </div>
+    
+    <div class="filter-box">
+      <select class="form-control" [(ngModel)]="statusFilter" (ngModelChange)="applyFilters()">
+        <option value="">All Statuses</option>
+        <option value="Active">Active</option>
+        <option value="Maintenance">Maintenance</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table">
+      <thead>
+        <tr>
+          <th class="sortable-header" (click)="sortTable('name')">
+            Facility Name <span class="material-icons sort-icon">{{ sortColumn === 'name' ? (sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'import_export' }}</span>
+          </th>
+          <th class="sortable-header" (click)="sortTable('location')">
+            Location <span class="material-icons sort-icon">{{ sortColumn === 'location' ? (sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'import_export' }}</span>
+          </th>
+          <th class="sortable-header" (click)="sortTable('capacity')">
+            Capacity (Units) <span class="material-icons sort-icon">{{ sortColumn === 'capacity' ? (sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'import_export' }}</span>
+          </th>
+          <th class="sortable-header" (click)="sortTable('utilization')">
+            Utilization <span class="material-icons sort-icon">{{ sortColumn === 'utilization' ? (sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'import_export' }}</span>
+          </th>
+          <th class="sortable-header" (click)="sortTable('status')">
+            Status <span class="material-icons sort-icon">{{ sortColumn === 'status' ? (sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'import_export' }}</span>
+          </th>
+          <th style="width: 100px;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let wh of paginatedWarehouses">
+          <td>
+            <div class="flex items-center gap-2 font-medium">
+              <span class="material-icons text-muted">warehouse</span>
+              {{wh.name}}
+            </div>
+          </td>
+          <td>{{wh.location}}</td>
+          <td>{{wh.capacity | number}}</td>
+          <td>
+            <div class="flex items-center gap-2">
+              <div class="util-bar-bg">
+                <div class="util-bar-fill" 
+                     [ngClass]="{'bg-danger': wh.utilization >= 90, 'bg-warning': wh.utilization >= 75 && wh.utilization < 90, 'bg-success': wh.utilization < 75}"
+                     [style.width.%]="wh.utilization">
+                </div>
+              </div>
+              <span class="text-xs font-medium">{{wh.utilization}}%</span>
+            </div>
+          </td>
+          <td>
+            <span class="badge" 
+                  [ngClass]="{
+                    'badge-success': wh.status === 'Active', 
+                    'badge-warning': wh.status === 'Maintenance',
+                    'badge-danger': wh.status === 'Inactive'
+                  }">
+              {{wh.status}}
+            </span>
+          </td>
+          <td>
+            <div class="flex gap-2">
+              <button class="btn-icon" title="Edit" (click)="openEditModal(wh)">
+                <span class="material-icons-outlined text-info">edit</span>
+              </button>
+              <button class="btn-icon" title="Delete" (click)="deleteWarehouse(wh.id)">
+                <span class="material-icons-outlined text-danger">delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="paginatedWarehouses.length === 0">
+          <td colspan="6" class="text-center py-4 text-muted">No warehouses found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  
+  <app-pagination 
+    [totalItems]="filteredWarehouses.length" 
+    [pageSize]="pageSize" 
+    [currentPage]="currentPage"
+    (pageChange)="onPageChange($event)">
+  </app-pagination>
+</app-card>
+
+<!-- Add/Edit Modal -->
+<app-modal [title]="isEditMode ? 'Edit Facility' : 'Add Facility'" [isOpen]="isModalOpen" (close)="closeModal()" width="500px">
+  <form [formGroup]="warehouseForm" *ngIf="isModalOpen">
+    <div class="form-group">
+      <label class="form-label">Facility Name</label>
+      <input type="text" formControlName="name" class="form-control" placeholder="Central Hub East">
+    </div>
+    
+    <div class="form-group">
+      <label class="form-label">Location (City, State/Country)</label>
+      <input type="text" formControlName="location" class="form-control" placeholder="New York, NY">
+    </div>
+
+    <div class="grid-form">
+      <div class="form-group">
+        <label class="form-label">Capacity (Units)</label>
+        <input type="number" formControlName="capacity" class="form-control" min="0">
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">Current Utilization (%)</label>
+        <input type="number" formControlName="utilization" class="form-control" min="0" max="100">
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label class="form-label">Operational Status</label>
+      <select formControlName="status" class="form-control">
+        <option value="Active">Active</option>
+        <option value="Maintenance">Maintenance</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+    </div>
+  </form>
+
+  <div modal-footer>
+    <button class="btn btn-secondary" (click)="closeModal()">Cancel</button>
+    <button class="btn btn-primary" [disabled]="warehouseForm.invalid" (click)="saveWarehouse()">
+      {{ isEditMode ? 'Update Facility' : 'Save Facility' }}
+    </button>
+  </div>
+</app-modal>

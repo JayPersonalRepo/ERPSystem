@@ -1,0 +1,156 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Vendors</h1>
+    <p class="page-subtitle">Manage suppliers and performance tracking.</p>
+  </div>
+  <div class="flex gap-2">
+    <button class="btn btn-secondary" (click)="exportToExcel()">
+      <span class="material-icons">download</span> Export Excel
+    </button>
+    <button class="btn btn-primary" (click)="openAddModal()">
+      <span class="material-icons">storefront</span> Add Vendor
+    </button>
+  </div>
+</div>
+
+<app-card>
+  <div card-header class="flex justify-between items-center w-full gap-4">
+    <div class="search-box">
+      <span class="material-icons search-icon text-muted">search</span>
+      <input type="text" class="form-control" placeholder="Search vendors..." 
+             [(ngModel)]="searchTerm" (ngModelChange)="applyFilters()">
+    </div>
+    
+    <div class="filter-box">
+      <select class="form-control" [(ngModel)]="statusFilter" (ngModelChange)="applyFilters()">
+        <option value="">All Statuses</option>
+        <option value="Active">Active</option>
+        <option value="Pending">Pending</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table">
+      <thead>
+        <tr>
+          <th class="sortable-header" (click)="sortTable('name')">
+            Vendor Name <span class="material-icons sort-icon">{{ sortColumn === 'name' ? (sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'import_export' }}</span>
+          </th>
+          <th class="sortable-header" (click)="sortTable('contactPerson')">
+            Contact Person <span class="material-icons sort-icon">{{ sortColumn === 'contactPerson' ? (sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'import_export' }}</span>
+          </th>
+          <th class="sortable-header" (click)="sortTable('email')">
+            Contact Info <span class="material-icons sort-icon">{{ sortColumn === 'email' ? (sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'import_export' }}</span>
+          </th>
+          <th class="sortable-header" (click)="sortTable('performanceScore')">
+            Performance Score <span class="material-icons sort-icon">{{ sortColumn === 'performanceScore' ? (sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'import_export' }}</span>
+          </th>
+          <th class="sortable-header" (click)="sortTable('status')">
+            Status <span class="material-icons sort-icon">{{ sortColumn === 'status' ? (sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'import_export' }}</span>
+          </th>
+          <th style="width: 100px;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let vendor of paginatedVendors">
+          <td>
+            <div class="flex items-center gap-2">
+              <div class="avatar-sm bg-warning-light text-warning">
+                {{vendor.name.charAt(0)}}
+              </div>
+              <span class="font-medium">{{vendor.name}}</span>
+            </div>
+          </td>
+          <td>{{vendor.contactPerson}}</td>
+          <td>
+            <a href="mailto:{{vendor.email}}" class="text-sm font-medium">{{vendor.email}}</a>
+          </td>
+          <td>
+            <div class="flex items-center gap-2">
+              <div class="score-bar-bg">
+                <div class="score-bar-fill" 
+                     [ngClass]="{'bg-success': vendor.performanceScore >= 80, 'bg-warning': vendor.performanceScore >= 60 && vendor.performanceScore < 80, 'bg-danger': vendor.performanceScore < 60}"
+                     [style.width.%]="vendor.performanceScore">
+                </div>
+              </div>
+              <span class="text-xs font-medium">{{vendor.performanceScore}}/100</span>
+            </div>
+          </td>
+          <td>
+            <span class="badge" 
+                  [ngClass]="{
+                    'badge-success': vendor.status === 'Active', 
+                    'badge-warning': vendor.status === 'Pending',
+                    'badge-danger': vendor.status === 'Inactive'
+                  }">
+              {{vendor.status}}
+            </span>
+          </td>
+          <td>
+            <div class="flex gap-2">
+              <button class="btn-icon" title="Edit" (click)="openEditModal(vendor)">
+                <span class="material-icons-outlined text-info">edit</span>
+              </button>
+              <button class="btn-icon" title="Delete" (click)="deleteVendor(vendor.id)">
+                <span class="material-icons-outlined text-danger">delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="paginatedVendors.length === 0">
+          <td colspan="6" class="text-center py-4 text-muted">No vendors found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  
+  <app-pagination 
+    [totalItems]="filteredVendors.length" 
+    [pageSize]="pageSize" 
+    [currentPage]="currentPage"
+    (pageChange)="onPageChange($event)">
+  </app-pagination>
+</app-card>
+
+<!-- Add/Edit Modal -->
+<app-modal [title]="isEditMode ? 'Edit Vendor' : 'Add Vendor'" [isOpen]="isModalOpen" (close)="closeModal()" width="500px">
+  <form [formGroup]="vendorForm" *ngIf="isModalOpen">
+    <div class="form-group">
+      <label class="form-label">Vendor Name</label>
+      <input type="text" formControlName="name" class="form-control" placeholder="Global Supplies Co.">
+    </div>
+    
+    <div class="form-group">
+      <label class="form-label">Contact Person</label>
+      <input type="text" formControlName="contactPerson" class="form-control" placeholder="Jane Smith">
+    </div>
+    
+    <div class="form-group">
+      <label class="form-label">Email Address</label>
+      <input type="email" formControlName="email" class="form-control" placeholder="jane.smith@globalsupplies.com">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Performance Score (0-100)</label>
+      <input type="number" formControlName="performanceScore" class="form-control" min="0" max="100">
+    </div>
+    
+    <div class="form-group">
+      <label class="form-label">Status</label>
+      <select formControlName="status" class="form-control">
+        <option value="Active">Active</option>
+        <option value="Pending">Pending</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+    </div>
+  </form>
+
+  <div modal-footer>
+    <button class="btn btn-secondary" (click)="closeModal()">Cancel</button>
+    <button class="btn btn-primary" [disabled]="vendorForm.invalid" (click)="saveVendor()">
+      Save Vendor
+    </button>
+  </div>
+</app-modal>

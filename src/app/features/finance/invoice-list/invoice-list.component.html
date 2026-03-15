@@ -1,0 +1,166 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Invoices & Billing</h1>
+    <p class="page-subtitle">Manage customer invoices and track payments.</p>
+  </div>
+  <div class="flex gap-2">
+    <button class="btn btn-secondary" (click)="exportToExcel()">
+      <span class="material-icons">download</span> Export Excel
+    </button>
+    <button class="btn btn-primary" (click)="openAddModal()">
+      <span class="material-icons">request_quote</span> Create Invoice
+    </button>
+  </div>
+</div>
+
+<app-card>
+  <div card-header class="flex justify-between items-center w-full gap-4">
+    <div class="search-box">
+      <span class="material-icons search-icon text-muted">search</span>
+      <input type="text" class="form-control" placeholder="Search by Invoice, Order, or Customer..." 
+             [(ngModel)]="searchTerm" (ngModelChange)="applyFilters()">
+    </div>
+    
+    <div class="filter-box">
+      <select class="form-control" [(ngModel)]="statusFilter" (ngModelChange)="applyFilters()">
+        <option value="">All Statuses</option>
+        <option value="Paid">Paid</option>
+        <option value="Unpaid">Unpaid</option>
+        <option value="Overdue">Overdue</option>
+        <option value="Void">Void</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table">
+      <thead>
+        <tr>
+          <th class="sortable-header" (click)="sortTable('id')">
+            Invoice# <span class="material-icons sort-icon">{{ sortColumn === 'id' ? (sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'import_export' }}</span>
+          </th>
+          <th class="sortable-header" (click)="sortTable('orderId')">
+            Order Ref <span class="material-icons sort-icon">{{ sortColumn === 'orderId' ? (sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'import_export' }}</span>
+          </th>
+          <th class="sortable-header" (click)="sortTable('customerName')">
+            Customer <span class="material-icons sort-icon">{{ sortColumn === 'customerName' ? (sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'import_export' }}</span>
+          </th>
+          <th class="sortable-header" (click)="sortTable('issueDate')">
+            Issue Date <span class="material-icons sort-icon">{{ sortColumn === 'issueDate' ? (sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'import_export' }}</span>
+          </th>
+          <th class="sortable-header" (click)="sortTable('dueDate')">
+            Due Date <span class="material-icons sort-icon">{{ sortColumn === 'dueDate' ? (sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'import_export' }}</span>
+          </th>
+          <th class="sortable-header" (click)="sortTable('amount')">
+            Amount <span class="material-icons sort-icon">{{ sortColumn === 'amount' ? (sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'import_export' }}</span>
+          </th>
+          <th class="sortable-header" (click)="sortTable('status')">
+            Status <span class="material-icons sort-icon">{{ sortColumn === 'status' ? (sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'import_export' }}</span>
+          </th>
+          <th style="width: 140px;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let inv of paginatedInvoices">
+          <td><span class="inv-id">{{inv.id | uppercase}}</span></td>
+          <td><span class="text-sm font-medium text-muted">#{{inv.orderId | uppercase}}</span></td>
+          <td class="font-medium">{{inv.customerName}}</td>
+          <td>{{inv.issueDate | date:'mediumDate'}}</td>
+          <td [ngClass]="{'text-danger font-medium': inv.status === 'Overdue'}">{{inv.dueDate | date:'mediumDate'}}</td>
+          <td class="font-medium">${{inv.amount | number:'1.2-2'}}</td>
+          <td>
+            <span class="badge" 
+                  [ngClass]="{
+                    'badge-success': inv.status === 'Paid', 
+                    'badge-warning': inv.status === 'Unpaid',
+                    'badge-danger': inv.status === 'Overdue',
+                    'badge-info': inv.status === 'Void'
+                  }">
+              {{inv.status}}
+            </span>
+          </td>
+          <td>
+            <div class="flex gap-2">
+              <button class="btn-icon" title="Mark as Paid" (click)="markAsPaid(inv.id)" *ngIf="inv.status !== 'Paid' && inv.status !== 'Void'">
+                <span class="material-icons-outlined text-success">check_circle</span>
+              </button>
+              <button class="btn-icon" title="Edit" (click)="openEditModal(inv)">
+                <span class="material-icons-outlined text-info">edit</span>
+              </button>
+              <button class="btn-icon" title="Delete" (click)="deleteInvoice(inv.id)">
+                <span class="material-icons-outlined text-danger">delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="paginatedInvoices.length === 0">
+          <td colspan="8" class="text-center py-4 text-muted">No invoices found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  
+  <app-pagination 
+    [totalItems]="filteredInvoices.length" 
+    [pageSize]="pageSize" 
+    [currentPage]="currentPage"
+    (pageChange)="onPageChange($event)">
+  </app-pagination>
+</app-card>
+
+<!-- Add/Edit Modal -->
+<app-modal [title]="isEditMode ? 'Edit Invoice' : 'Create Invoice'" [isOpen]="isModalOpen" (close)="closeModal()" width="600px">
+  <form [formGroup]="invoiceForm" *ngIf="isModalOpen">
+    <div class="grid-form">
+      <div class="form-group col-span-2" *ngIf="!isEditMode">
+        <label class="form-label">Customer</label>
+        <select formControlName="customerId" class="form-control">
+          <option value="" disabled>Select a customer...</option>
+          <option *ngFor="let c of customers" [value]="c.id">{{c.name}} ({{c.company}})</option>
+        </select>
+      </div>
+      
+      <div class="form-group col-span-2" *ngIf="isEditMode">
+        <label class="form-label">Customer</label>
+        <input type="text" class="form-control" [value]="currentInvoice?.customerName" disabled>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">Related Order ID</label>
+        <input type="text" formControlName="orderId" class="form-control" placeholder="ORD-XXXX">
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">Amount ($)</label>
+        <input type="number" formControlName="amount" class="form-control" step="0.01">
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">Issue Date</label>
+        <input type="date" formControlName="issueDate" class="form-control" [readonly]="isEditMode">
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">Due Date</label>
+        <input type="date" formControlName="dueDate" class="form-control">
+      </div>
+
+      <div class="form-group col-span-2">
+        <label class="form-label">Status</label>
+        <select formControlName="status" class="form-control">
+          <option value="Paid">Paid</option>
+          <option value="Unpaid">Unpaid</option>
+          <option value="Overdue">Overdue</option>
+          <option value="Void">Void</option>
+        </select>
+      </div>
+    </div>
+  </form>
+
+  <div modal-footer>
+    <button class="btn btn-secondary" (click)="closeModal()">Cancel</button>
+    <button class="btn btn-primary" [disabled]="invoiceForm.invalid" (click)="saveInvoice()">
+      {{ isEditMode ? 'Update Invoice' : 'Issue Invoice' }}
+    </button>
+  </div>
+</app-modal>

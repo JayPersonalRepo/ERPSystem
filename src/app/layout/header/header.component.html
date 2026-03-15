@@ -1,0 +1,74 @@
+<header class="header">
+  <div class="header-left">
+    <button class="btn-icon sidebar-toggle" (click)="onToggleSidebar()">
+      <span class="material-icons">menu</span>
+    </button>
+    <div class="search-box">
+      <span class="material-icons search-icon">search</span>
+      <input type="text" placeholder="Search across modules..." class="search-input">
+    </div>
+  </div>
+
+  <div class="header-right">
+    <div class="notification-wrapper">
+      <button class="btn-icon" (click)="showNotificationsMenu = !showNotificationsMenu">
+        <span class="material-icons">notifications</span>
+        <span class="badge-count" *ngIf="unreadCount > 0">{{unreadCount}}</span>
+      </button>
+      <div class="dropdown-menu" *ngIf="showNotificationsMenu">
+        <div class="dropdown-header">
+          <span>Notifications</span>
+          <span class="badge badge-primary">{{unreadCount}} New</span>
+        </div>
+        <div class="dropdown-body">
+          <div class="dropdown-item">
+            <span class="material-icons text-info">local_shipping</span>
+            <div class="item-details">
+              <span class="item-title">New Order Received</span>
+              <span class="item-time">10 mins ago</span>
+            </div>
+          </div>
+          <div class="dropdown-item">
+            <span class="material-icons text-warning">warning</span>
+            <div class="item-details">
+              <span class="item-title">Low Stock Alert</span>
+              <span class="item-time">1 hour ago</span>
+            </div>
+          </div>
+        </div>
+        <div class="dropdown-footer">
+          <a routerLink="/system/notifications">View All</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="profile-wrapper" *ngIf="user$ | async as user">
+      <div class="profile-btn" (click)="showProfileMenu = !showProfileMenu">
+        <div class="avatar">{{user.name.charAt(0)}}</div>
+        <div class="user-info">
+          <span class="user-name">{{user.name}}</span>
+          <span class="user-role">{{user.role}}</span>
+        </div>
+        <span class="material-icons dropdown-icon">expand_more</span>
+      </div>
+
+      <div class="dropdown-menu profile-menu" *ngIf="showProfileMenu">
+        <div class="dropdown-header user-full-info">
+          <span class="user-name-large">{{user.name}}</span>
+          <span class="user-email">{{user.email}}</span>
+        </div>
+        <hr>
+        <a routerLink="/system/settings" class="dropdown-item" (click)="showProfileMenu=false">
+          <span class="material-icons">person</span> Profile
+        </a>
+        <a routerLink="/system/settings" class="dropdown-item" (click)="showProfileMenu=false">
+          <span class="material-icons">settings</span> Settings
+        </a>
+        <hr>
+        <button class="dropdown-item text-danger" (click)="logout()">
+          <span class="material-icons">logout</span> Logout
+        </button>
+      </div>
+    </div>
+  </div>
+</header>

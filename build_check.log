@@ -1,0 +1,46 @@
+
+> erpsystem@0.0.0 build
+> ng build
+
+- Generating browser application bundles (phase: setup)...
+✔ Browser application bundle generation complete.
+✔ Browser application bundle generation complete.
+- Copying assets...
+✔ Copying assets complete.
+- Generating index html...
+✔ Index html generation complete.
+
+Initial Chunk Files           | Names                                 |  Raw Size | Estimated Transfer Size
+main.0b2f86a7d4c20cb4.js      | main                                  | 384.26 kB |                99.07 kB
+polyfills.4a05768c144a9b36.js | polyfills                             |  33.03 kB |                10.66 kB
+styles.70ae93eb960f03be.css   | styles                                |   4.07 kB |                 1.17 kB
+runtime.18592193b2066cd5.js   | runtime                               |   3.02 kB |                 1.47 kB
+
+| Initial Total                         | 424.37 kB |               112.37 kB
+
+Lazy Chunk Files              | Names                                 |  Raw Size | Estimated Transfer Size
+122.7224ac3e63db9645.js       | features-dashboard-dashboard-module   | 202.92 kB |                60.46 kB
+438.257a83b547b5e43a.js       | features-users-users-module           |  19.18 kB |                 4.59 kB
+145.68394999a9deb3b7.js       | features-finance-finance-module       |  13.93 kB |                 3.92 kB
+755.2d0bd126b726119e.js       | features-system-system-module         |  13.71 kB |                 3.54 kB
+841.69b51283ce07e791.js       | features-products-products-module     |  12.24 kB |                 3.53 kB
+875.df90f4cda87f2c17.js       | features-employees-employees-module   |  12.24 kB |                 3.49 kB
+970.2f93b06024bd6372.js       | features-vendors-vendors-module       |  12.16 kB |                 3.48 kB
+619.111fdd81a756127e.js       | features-orders-orders-module         |  12.14 kB |                 3.52 kB
+895.1a4e6cb7edd502c8.js       | features-warehouses-warehouses-module |  11.89 kB |                 3.43 kB
+777.c48047502a4daf30.js       | features-customers-customers-module   |  11.82 kB |                 3.42 kB
+708.4b90c1c3e821b467.js       | features-sales-sales-module           |  11.80 kB |                 3.46 kB
+756.948beb4d70872466.js       | features-purchases-purchases-module   |  11.43 kB |                 3.35 kB
+288.046e217924453ecf.js       | features-inventory-inventory-module   |  10.90 kB |                 3.26 kB
+47.1c7eb8438123d25e.js        | features-dashboard-dashboard-module   |  10.67 kB |                 2.92 kB
+common.396f1f6d69914817.js    | common                                |   5.90 kB |                 1.78 kB
+418.705942aaffd5de52.js       | features-auth-auth-module             |   5.06 kB |                 1.73 kB
+885.7392f309ed139e8c.js       | features-reports-reports-module       |   4.69 kB |                 1.58 kB
+
+Build at: 2026-03-10T20:18:05.175Z - Hash: aa5f1ea17f84f00a - Time: 10015ms
+
+Warning: C:/Users/vaibh/OneDrive/Desktop/ERPSystem/ERPSystem/src/app/features/dashboard/dashboard/dashboard.component.scss exceeded maximum budget. Budget 2.00 kB was not met by 773 bytes with a total of 2.75 kB.
+
+Warning: C:/Users/vaibh/OneDrive/Desktop/ERPSystem/ERPSystem/src/app/layout/header/header.component.scss exceeded maximum budget. Budget 2.00 kB was not met by 1.05 kB with a total of 3.05 kB.
+
+

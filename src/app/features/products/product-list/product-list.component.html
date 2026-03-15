@@ -1,0 +1,155 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Products Configurator</h1>
+    <p class="page-subtitle">Manage product catalog, SKUs, and categories.</p>
+  </div>
+  <div class="flex gap-2">
+    <button class="btn btn-secondary" (click)="exportToExcel()">
+      <span class="material-icons">download</span> Export Excel
+    </button>
+    <button class="btn btn-primary" (click)="openAddModal()">
+      <span class="material-icons">add_box</span> Add Product
+    </button>
+  </div>
+</div>
+
+<app-card>
+  <div card-header class="flex justify-between items-center w-full gap-4">
+    <div class="search-box">
+      <span class="material-icons search-icon text-muted">search</span>
+      <input type="text" class="form-control" placeholder="Search by name or SKU..." 
+             [(ngModel)]="searchTerm" (ngModelChange)="applyFilters()">
+    </div>
+    
+    <div class="filter-box">
+      <select class="form-control" [(ngModel)]="categoryFilter" (ngModelChange)="applyFilters()">
+        <option value="">All Categories</option>
+        <option *ngFor="let cat of categories" [value]="cat">{{cat}}</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table">
+      <thead>
+        <tr>
+          <th class="sortable-header" (click)="sortTable('name')">
+            Product Name <span class="material-icons sort-icon">{{ sortColumn === 'name' ? (sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'import_export' }}</span>
+          </th>
+          <th class="sortable-header" (click)="sortTable('sku')">
+            SKU <span class="material-icons sort-icon">{{ sortColumn === 'sku' ? (sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'import_export' }}</span>
+          </th>
+          <th class="sortable-header" (click)="sortTable('category')">
+            Category <span class="material-icons sort-icon">{{ sortColumn === 'category' ? (sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'import_export' }}</span>
+          </th>
+          <th class="sortable-header" (click)="sortTable('price')">
+            Price <span class="material-icons sort-icon">{{ sortColumn === 'price' ? (sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'import_export' }}</span>
+          </th>
+          <th class="sortable-header" (click)="sortTable('stock')">
+            Stock <span class="material-icons sort-icon">{{ sortColumn === 'stock' ? (sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'import_export' }}</span>
+          </th>
+          <th class="sortable-header" (click)="sortTable('status')">
+            Status <span class="material-icons sort-icon">{{ sortColumn === 'status' ? (sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'import_export' }}</span>
+          </th>
+          <th style="width: 100px;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let prod of paginatedProducts">
+          <td class="font-medium">
+            <div class="flex items-center gap-2">
+              <div class="product-icon bg-hover border">
+                <span class="material-icons text-muted">inventory_2</span>
+              </div>
+              {{prod.name}}
+            </div>
+          </td>
+          <td><span class="sku-badge">{{prod.sku}}</span></td>
+          <td>{{prod.category}}</td>
+          <td class="font-medium">${{prod.price | number:'1.2-2'}}</td>
+          <td>{{prod.stock}}</td>
+          <td>
+            <span class="badge" 
+                  [ngClass]="{
+                    'badge-success': prod.status === 'In Stock', 
+                    'badge-warning': prod.status === 'Low Stock',
+                    'badge-danger': prod.status === 'Out of Stock'
+                  }">
+              {{prod.status}}
+            </span>
+          </td>
+          <td>
+            <div class="flex gap-2">
+              <button class="btn-icon" title="Edit" (click)="openEditModal(prod)">
+                <span class="material-icons-outlined text-info">edit</span>
+              </button>
+              <button class="btn-icon" title="Delete" (click)="deleteProduct(prod.id)">
+                <span class="material-icons-outlined text-danger">delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="paginatedProducts.length === 0">
+          <td colspan="7" class="text-center py-4 text-muted">No products found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  
+  <app-pagination 
+    [totalItems]="filteredProducts.length" 
+    [pageSize]="pageSize" 
+    [currentPage]="currentPage"
+    (pageChange)="onPageChange($event)">
+  </app-pagination>
+</app-card>
+
+<!-- Add/Edit Modal -->
+<app-modal [title]="isEditMode ? 'Edit Product' : 'Add Product'" [isOpen]="isModalOpen" (close)="closeModal()" width="600px">
+  <form [formGroup]="productForm" *ngIf="isModalOpen">
+    <div class="grid-form">
+      <div class="form-group col-span-2">
+        <label class="form-label">Product Name</label>
+        <input type="text" formControlName="name" class="form-control" placeholder="Enterprise Server M1">
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">SKU</label>
+        <input type="text" formControlName="sku" class="form-control" placeholder="SRV-001">
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">Category</label>
+        <select formControlName="category" class="form-control">
+          <option *ngFor="let cat of categories" [value]="cat">{{cat}}</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">Unit Price ($)</label>
+        <input type="number" formControlName="price" class="form-control" step="0.01">
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">Current Stock</label>
+        <input type="number" formControlName="stock" class="form-control">
+      </div>
+      
+      <div class="form-group col-span-2">
+        <label class="form-label">Status (Auto-calculated on save based on stock level)</label>
+        <select formControlName="status" class="form-control" [attr.disabled]="true">
+          <option value="In Stock">In Stock</option>
+          <option value="Low Stock">Low Stock</option>
+          <option value="Out of Stock">Out of Stock</option>
+        </select>
+      </div>
+    </div>
+  </form>
+
+  <div modal-footer>
+    <button class="btn btn-secondary" (click)="closeModal()">Cancel</button>
+    <button class="btn btn-primary" [disabled]="productForm.invalid" (click)="saveProduct()">
+      Save Product
+    </button>
+  </div>
+</app-modal>

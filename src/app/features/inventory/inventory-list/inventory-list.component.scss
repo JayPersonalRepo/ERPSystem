@@ -1,0 +1,49 @@
+.search-box {
+  width: 300px;
+  position: relative;
+}
+.search-icon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.search-box .form-control {
+  padding-left: 2.5rem;
+  border-radius: 9999px;
+}
+
+.filter-box {
+  width: 200px;
+}
+
+.sku-badge {
+  background-color: var(--bg-hover);
+  border: 1px solid var(--border);
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius);
+  font-family: monospace;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.bg-hover { background-color: var(--bg-hover); }
+.p-4 { padding: 1rem; }
+.mb-1 { margin-bottom: 0.25rem; }
+.mb-4 { margin-bottom: 1rem; }
+.border-radius { border-radius: var(--radius); }
+
+.font-medium { font-weight: 500; }
+.text-lg { font-size: 1.125rem; }
+.text-sm { font-size: 0.875rem; border: none; padding:0;}
+.text-xs { font-size: 0.75rem; }
+.text-center { text-align: center; }
+.py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+
+.btn-sm {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.75rem;
+}
+.btn-sm .material-icons {
+  font-size: 1rem;
+}

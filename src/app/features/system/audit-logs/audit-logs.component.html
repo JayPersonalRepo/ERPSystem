@@ -1,0 +1,85 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Audit Logs</h1>
+    <p class="page-subtitle">Track system activity, user actions, and security events.</p>
+  </div>
+  <div class="flex gap-2">
+    <button class="btn btn-secondary" (click)="exportToExcel()">
+      <span class="material-icons">download</span> Export Excel
+    </button>
+    <button class="btn btn-secondary">
+      <span class="material-icons">filter_list</span> Filter Logs
+    </button>
+  </div>
+</div>
+
+<app-card>
+  <div card-header class="flex justify-between items-center w-full gap-4">
+    <div class="search-box">
+      <span class="material-icons search-icon text-muted">search</span>
+      <input type="text" class="form-control" placeholder="Search logs..." 
+             [(ngModel)]="searchTerm" (ngModelChange)="applyFilters()">
+    </div>
+    
+    <div class="filter-box">
+      <select class="form-control" [(ngModel)]="moduleFilter" (ngModelChange)="applyFilters()">
+        <option value="">All Modules</option>
+        <option value="Auth">Auth</option>
+        <option value="Users">Users</option>
+        <option value="Sales">Sales</option>
+        <option value="Inventory">Inventory</option>
+        <option value="System">System</option>
+        <option value="Finance">Finance</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table">
+      <thead>
+        <tr>
+          <th style="width: 50px;"></th>
+          <th class="sortable-header" (click)="sortTable('action')">
+            Action <span class="material-icons sort-icon">{{ sortColumn === 'action' ? (sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'import_export' }}</span>
+          </th>
+          <th class="sortable-header" (click)="sortTable('user')">
+            User <span class="material-icons sort-icon">{{ sortColumn === 'user' ? (sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'import_export' }}</span>
+          </th>
+          <th class="sortable-header" (click)="sortTable('module')">
+            Module <span class="material-icons sort-icon">{{ sortColumn === 'module' ? (sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'import_export' }}</span>
+          </th>
+          <th class="sortable-header" (click)="sortTable('details')">
+            Details <span class="material-icons sort-icon">{{ sortColumn === 'details' ? (sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'import_export' }}</span>
+          </th>
+          <th class="sortable-header" (click)="sortTable('date')">
+            Date & Time <span class="material-icons sort-icon">{{ sortColumn === 'date' ? (sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'import_export' }}</span>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let log of paginatedLogs">
+          <td>
+            <div class="action-icon">
+              <span class="material-icons text-muted">{{getIcon(log.action)}}</span>
+            </div>
+          </td>
+          <td class="font-medium">{{log.action}}</td>
+          <td>{{log.user}}</td>
+          <td><span class="badge badge-info">{{log.module}}</span></td>
+          <td class="text-sm text-muted">{{log.details}}</td>
+          <td class="text-sm">{{log.date | date:'medium'}}</td>
+        </tr>
+        <tr *ngIf="filteredLogs.length === 0">
+          <td colspan="6" class="text-center py-4 text-muted">No audit logs available.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <app-pagination 
+    [totalItems]="filteredLogs.length" 
+    [pageSize]="pageSize" 
+    [currentPage]="currentPage"
+    (pageChange)="onPageChange($event)">
+  </app-pagination>
+</app-card>

@@ -1,0 +1,16 @@
+<div class="modal-backdrop" *ngIf="isOpen" (click)="onClose()"></div>
+
+<div class="modal" *ngIf="isOpen" [style.max-width]="width">
+  <div class="modal-header">
+    <h3 class="modal-title">{{title}}</h3>
+    <button class="btn-icon" (click)="onClose()">
+      <span class="material-icons">close</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    <ng-content></ng-content>
+  </div>
+  <div class="modal-footer" #footer>
+    <ng-content select="[modal-footer]"></ng-content>
+  </div>
+</div>

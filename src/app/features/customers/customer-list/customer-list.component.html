@@ -1,0 +1,155 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Customers</h1>
+    <p class="page-subtitle">Manage client accounts and their details.</p>
+  </div>
+  <div class="flex gap-2">
+    <button class="btn btn-secondary" (click)="exportToExcel()">
+      <span class="material-icons">download</span> Export Excel
+    </button>
+    <button class="btn btn-primary" (click)="openAddModal()">
+      <span class="material-icons">person_add</span> Add Customer
+    </button>
+  </div>
+</div>
+
+<app-card>
+  <div card-header class="flex justify-between items-center w-full gap-4">
+    <div class="search-box">
+      <span class="material-icons search-icon text-muted">search</span>
+      <input type="text" class="form-control" placeholder="Search customers..." 
+             [(ngModel)]="searchTerm" (ngModelChange)="applyFilters()">
+    </div>
+    
+    <div class="filter-box">
+      <select class="form-control" [(ngModel)]="statusFilter" (ngModelChange)="applyFilters()">
+        <option value="">All Statuses</option>
+        <option value="Active">Active</option>
+        <option value="Lead">Lead</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table">
+      <thead>
+        <tr>
+          <th class="sortable-header" (click)="sortTable('name')">
+            Customer Info <span class="material-icons sort-icon">{{ sortColumn === 'name' ? (sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'import_export' }}</span>
+          </th>
+          <th class="sortable-header" (click)="sortTable('company')">
+            Company <span class="material-icons sort-icon">{{ sortColumn === 'company' ? (sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'import_export' }}</span>
+          </th>
+          <th class="sortable-header" (click)="sortTable('email')">
+            Contact <span class="material-icons sort-icon">{{ sortColumn === 'email' ? (sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'import_export' }}</span>
+          </th>
+          <th class="sortable-header" (click)="sortTable('totalSpend')">
+            Total Spend <span class="material-icons sort-icon">{{ sortColumn === 'totalSpend' ? (sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'import_export' }}</span>
+          </th>
+          <th class="sortable-header" (click)="sortTable('status')">
+            Status <span class="material-icons sort-icon">{{ sortColumn === 'status' ? (sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'import_export' }}</span>
+          </th>
+          <th style="width: 100px;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let cust of paginatedCustomers">
+          <td>
+            <div class="flex items-center gap-2">
+              <div class="avatar-sm bg-primary-light text-primary">
+                {{cust.name.charAt(0)}}
+              </div>
+              <div class="user-details">
+                <span class="font-medium d-block">{{cust.name}}</span>
+              </div>
+            </div>
+          </td>
+          <td>{{cust.company}}</td>
+          <td>
+            <span class="d-block text-sm">{{cust.email}}</span>
+            <span class="text-xs text-muted">{{cust.phone}}</span>
+          </td>
+          <td class="font-medium">${{cust.totalSpend | number:'1.2-2'}}</td>
+          <td>
+            <span class="badge" 
+                  [ngClass]="{
+                    'badge-success': cust.status === 'Active', 
+                    'badge-info': cust.status === 'Lead',
+                    'badge-danger': cust.status === 'Inactive'
+                  }">
+              {{cust.status}}
+            </span>
+          </td>
+          <td>
+            <div class="flex gap-2">
+              <button class="btn-icon" title="Edit" (click)="openEditModal(cust)">
+                <span class="material-icons-outlined text-info">edit</span>
+              </button>
+              <button class="btn-icon" title="Delete" (click)="deleteCustomer(cust.id)">
+                <span class="material-icons-outlined text-danger">delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="paginatedCustomers.length === 0">
+          <td colspan="6" class="text-center py-4 text-muted">No customers found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  
+  <app-pagination 
+    [totalItems]="filteredCustomers.length" 
+    [pageSize]="pageSize" 
+    [currentPage]="currentPage"
+    (pageChange)="onPageChange($event)">
+  </app-pagination>
+</app-card>
+
+<!-- Add/Edit Modal -->
+<app-modal [title]="isEditMode ? 'Edit Customer' : 'Add Customer'" [isOpen]="isModalOpen" (close)="closeModal()" width="600px">
+  <form [formGroup]="customerForm" *ngIf="isModalOpen">
+    <div class="grid-form">
+      <div class="form-group col-span-2">
+        <label class="form-label">Contact Name</label>
+        <input type="text" formControlName="name" class="form-control" placeholder="John Smith">
+      </div>
+      
+      <div class="form-group col-span-2">
+        <label class="form-label">Company Name</label>
+        <input type="text" formControlName="company" class="form-control" placeholder="Acme Corp">
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" formControlName="email" class="form-control" placeholder="john@acme.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone Number</label>
+        <input type="text" formControlName="phone" class="form-control" placeholder="555-0199">
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">Status</label>
+        <select formControlName="status" class="form-control">
+          <option value="Active">Active</option>
+          <option value="Lead">Lead</option>
+          <option value="Inactive">Inactive</option>
+        </select>
+      </div>
+      
+      <div class="form-group" *ngIf="isEditMode">
+        <label class="form-label">Total Spend ($)</label>
+        <input type="number" formControlName="totalSpend" class="form-control">
+      </div>
+    </div>
+  </form>
+
+  <div modal-footer>
+    <button class="btn btn-secondary" (click)="closeModal()">Cancel</button>
+    <button class="btn btn-primary" [disabled]="customerForm.invalid" (click)="saveCustomer()">
+      Save Customer
+    </button>
+  </div>
+</app-modal>

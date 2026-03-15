@@ -1,0 +1,25 @@
+<div class="pagination-container" *ngIf="totalPages > 1">
+  <span class="pagination-info">
+    Showing {{(currentPage - 1) * pageSize + 1}} to 
+    {{(currentPage * pageSize) > totalItems ? totalItems : (currentPage * pageSize)}} 
+    of {{totalItems}} results
+  </span>
+  
+  <ul class="pagination">
+    <li class="page-item" [class.disabled]="currentPage === 1">
+      <button class="page-link" (click)="onPageChange(currentPage - 1)">
+        <span class="material-icons" style="font-size: 1.25rem;">chevron_left</span>
+      </button>
+    </li>
+    
+    <li class="page-item" *ngFor="let page of pages" [class.active]="currentPage === page">
+      <button class="page-link" (click)="onPageChange(page)">{{page}}</button>
+    </li>
+    
+    <li class="page-item" [class.disabled]="currentPage === totalPages">
+      <button class="page-link" (click)="onPageChange(currentPage + 1)">
+        <span class="material-icons" style="font-size: 1.25rem;">chevron_right</span>
+      </button>
+    </li>
+  </ul>
+</div>

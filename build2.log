@@ -1,0 +1,32 @@
+
+> erpsystem@0.0.0 build
+> ng build
+
+- Generating browser application bundles (phase: setup)...
+✔ Browser application bundle generation complete.
+✔ Browser application bundle generation complete.
+
+Warning: C:/Users/vaibh/OneDrive/Desktop/ERPSystem/ERPSystem/src/app/features/dashboard/dashboard/dashboard.component.scss exceeded maximum budget. Budget 2.00 kB was not met by 773 bytes with a total of 2.75 kB.
+
+Warning: C:/Users/vaibh/OneDrive/Desktop/ERPSystem/ERPSystem/src/app/layout/header/header.component.scss exceeded maximum budget. Budget 2.00 kB was not met by 1.05 kB with a total of 3.05 kB.
+
+
+
+Error: src/app/layout/header/header.component.ts:26:47 - error TS2339: Property 'read' does not exist on type 'AppNotification'.
+
+26       this.unreadCount = notes.filter(n => !n.read).length;
+                                                 ~~~~
+
+
+Error: src/app/shared/components/card/card.component.html:10:1 - error NG5002: Unexpected closing tag "div". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags
+
+10 </div>
+   ~~~~~~
+
+  src/app/shared/components/card/card.component.ts:5:16
+    5   templateUrl: './card.component.html',
+                     ~~~~~~~~~~~~~~~~~~~~~~~
+    Error occurs in the template of component CardComponent.
+
+
+

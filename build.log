@@ -1,0 +1,219 @@
+
+> erpsystem@0.0.0 build
+> ng build
+
+- Generating browser application bundles (phase: setup)...
+✔ Browser application bundle generation complete.
+✔ Browser application bundle generation complete.
+
+Warning: C:/Users/vaibh/OneDrive/Desktop/ERPSystem/ERPSystem/src/app/features/dashboard/dashboard/dashboard.component.scss exceeded maximum budget. Budget 2.00 kB was not met by 773 bytes with a total of 2.75 kB.
+
+Warning: C:/Users/vaibh/OneDrive/Desktop/ERPSystem/ERPSystem/src/app/layout/header/header.component.scss exceeded maximum budget. Budget 2.00 kB was not met by 1.05 kB with a total of 3.05 kB.
+
+
+
+Error: src/app/features/finance/invoice-list/invoice-list.component.html:58:35 - error TS2367: This comparison appears to be unintentional because the types '"Paid" | "Unpaid" | "Overdue"' and '"Void"' have no overlap.
+
+58                     'badge-info': inv.status === 'Void'
+                                     ~~~~~~~~~~~~~~~~~~~~~
+
+  src/app/features/finance/invoice-list/invoice-list.component.ts:8:16
+    8   templateUrl: './invoice-list.component.html',
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Error occurs in the template of component InvoiceListComponent.
+
+
+Error: src/app/features/finance/invoice-list/invoice-list.component.html:65:122 - error TS2367: This comparison appears to be unintentional because the types '"Unpaid" | "Overdue"' and '"Void"' have no overlap.
+
+65               <button class="btn-icon" title="Mark as Paid" (click)="markAsPaid(inv.id)" *ngIf="inv.status !== 'Paid' && inv.status !== 'Void'">
+                                                                                                                            ~~~~~~~~~~~~~~~~~~~~~
+
+  src/app/features/finance/invoice-list/invoice-list.component.ts:8:16
+    8   templateUrl: './invoice-list.component.html',
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Error occurs in the template of component InvoiceListComponent.
+
+
+Error: src/app/features/finance/invoice-list/invoice-list.component.ts:103:24 - error TS2339: Property 'updateInvoice' does not exist on type 'DataService'.
+
+103       this.dataService.updateInvoice({ ...this.currentInvoice, ...val, customerName });
+                           ~~~~~~~~~~~~~
+
+
+Error: src/app/features/finance/invoice-list/invoice-list.component.ts:105:24 - error TS2339: Property 'addInvoice' does not exist on type 'DataService'.
+
+105       this.dataService.addInvoice({ id: '', customerName, ...val });
+                           ~~~~~~~~~~
+
+
+Error: src/app/features/finance/invoice-list/invoice-list.component.ts:112:24 - error TS2339: Property 'deleteInvoice' does not exist on type 'DataService'.
+
+112       this.dataService.deleteInvoice(id);
+                           ~~~~~~~~~~~~~
+
+
+Error: src/app/features/finance/invoice-list/invoice-list.component.ts:119:24 - error TS2339: Property 'updateInvoice' does not exist on type 'DataService'.
+
+119       this.dataService.updateInvoice({...inv, status: 'Paid'});
+                           ~~~~~~~~~~~~~
+
+
+Error: src/app/features/products/product-list/product-list.component.html:123:63 - error TS2322: Type 'string' is not assignable to type 'boolean'.
+
+123         <select formControlName="status" class="form-control" disabled>
+                                                                  ~~~~~~~~
+
+  src/app/features/products/product-list/product-list.component.ts:8:16
+    8   templateUrl: './product-list.component.html',
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Error occurs in the template of component ProductListComponent.
+
+
+Error: src/app/features/sales/sales-list/sales-list.component.ts:3:10 - error TS2305: Module '"../../../core/models/erp.models"' has no exported member 'SaleRecord'.
+
+3 import { SaleRecord, Customer } from '../../../core/models/erp.models';
+           ~~~~~~~~~~
+
+
+Error: src/app/features/sales/sales-list/sales-list.component.ts:29:22 - error TS2339: Property 'getSales' does not exist on type 'DataService'.
+
+29     this.dataService.getSales().subscribe(data => {
+                        ~~~~~~~~
+
+
+Error: src/app/features/sales/sales-list/sales-list.component.ts:29:43 - error TS7006: Parameter 'data' implicitly has an 'any' type.
+
+29     this.dataService.getSales().subscribe(data => {
+                                             ~~~~
+
+
+Error: src/app/features/sales/sales-list/sales-list.component.ts:91:24 - error TS2551: Property 'updateSale' does not exist on type 'DataService'. Did you mean 'updateUser'?
+
+91       this.dataService.updateSale({ ...this.currentSale, ...val, customerName });
+                          ~~~~~~~~~~
+
+  src/app/core/services/data.service.ts:95:3
+    95   updateUser(user: Models.User) { this.usersSubject.next(this.usersSubject.value.map(u => u.id === user.id ? user : u)); }
+         ~~~~~~~~~~
+    'updateUser' is declared here.
+
+
+Error: src/app/features/sales/sales-list/sales-list.component.ts:93:24 - error TS2339: Property 'addSale' does not exist on type 'DataService'.
+
+93       this.dataService.addSale({ id: '', customerName, ...val });
+                          ~~~~~~~
+
+
+Error: src/app/features/sales/sales-list/sales-list.component.ts:100:24 - error TS2551: Property 'deleteSale' does not exist on type 'DataService'. Did you mean 'deleteUser'?
+
+100       this.dataService.deleteSale(id);
+                           ~~~~~~~~~~
+
+  src/app/core/services/data.service.ts:96:3
+    96   deleteUser(id: string) { this.usersSubject.next(this.usersSubject.value.filter(u => u.id !== id)); }
+         ~~~~~~~~~~
+    'deleteUser' is declared here.
+
+
+Error: src/app/features/system/audit-logs/audit-logs.component.html:35:37 - error TS2339: Property 'date' does not exist on type 'AuditLog'.
+
+35           <td class="text-sm">{{log.date | date:'medium'}}</td>
+                                       ~~~~
+
+  src/app/features/system/audit-logs/audit-logs.component.ts:7:16
+    7   templateUrl: './audit-logs.component.html',
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Error occurs in the template of component AuditLogsComponent.
+
+
+Error: src/app/features/system/notifications/notifications.component.ts:3:10 - error TS2724: '"../../../core/models/erp.models"' has no exported member named 'Notification'. Did you mean 'NotificationMsg'?
+
+3 import { Notification } from '../../../core/models/erp.models';
+           ~~~~~~~~~~~~
+
+
+Error: src/app/features/warehouses/warehouse-list/warehouse-list.component.html:65:41 - error TS2339: Property 'status' does not exist on type 'Warehouse'.
+
+65                     'badge-success': wh.status === 'Active',
+                                           ~~~~~~
+
+  src/app/features/warehouses/warehouse-list/warehouse-list.component.ts:8:16
+    8   templateUrl: './warehouse-list.component.html',
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Error occurs in the template of component WarehouseListComponent.
+
+
+Error: src/app/features/warehouses/warehouse-list/warehouse-list.component.html:66:41 - error TS2339: Property 'status' does not exist on type 'Warehouse'.
+
+66                     'badge-warning': wh.status === 'Maintenance',
+                                           ~~~~~~
+
+  src/app/features/warehouses/warehouse-list/warehouse-list.component.ts:8:16
+    8   templateUrl: './warehouse-list.component.html',
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Error occurs in the template of component WarehouseListComponent.
+
+
+Error: src/app/features/warehouses/warehouse-list/warehouse-list.component.html:67:40 - error TS2339: Property 'status' does not exist on type 'Warehouse'.
+
+67                     'badge-danger': wh.status === 'Inactive'
+                                          ~~~~~~
+
+  src/app/features/warehouses/warehouse-list/warehouse-list.component.ts:8:16
+    8   templateUrl: './warehouse-list.component.html',
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Error occurs in the template of component WarehouseListComponent.
+
+
+Error: src/app/features/warehouses/warehouse-list/warehouse-list.component.html:69:20 - error TS2339: Property 'status' does not exist on type 'Warehouse'.
+
+69               {{wh.status}}
+                      ~~~~~~
+
+  src/app/features/warehouses/warehouse-list/warehouse-list.component.ts:8:16
+    8   templateUrl: './warehouse-list.component.html',
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Error occurs in the template of component WarehouseListComponent.
+
+
+Error: src/app/features/warehouses/warehouse-list/warehouse-list.component.ts:46:49 - error TS2339: Property 'status' does not exist on type 'Warehouse'.
+
+46       const matchStatus = this.statusFilter ? w.status === this.statusFilter : true;
+                                                   ~~~~~~
+
+
+Error: src/app/features/warehouses/warehouse-list/warehouse-list.component.ts:85:24 - error TS2339: Property 'updateWarehouse' does not exist on type 'DataService'.
+
+85       this.dataService.updateWarehouse({ ...this.currentWarehouse, ...val });
+                          ~~~~~~~~~~~~~~~
+
+
+Error: src/app/features/warehouses/warehouse-list/warehouse-list.component.ts:87:24 - error TS2339: Property 'addWarehouse' does not exist on type 'DataService'.
+
+87       this.dataService.addWarehouse({ id: '', ...val });
+                          ~~~~~~~~~~~~
+
+
+Error: src/app/features/warehouses/warehouse-list/warehouse-list.component.ts:94:24 - error TS2551: Property 'deleteWarehouse' does not exist on type 'DataService'. Did you mean 'getWarehouses'?
+
+94       this.dataService.deleteWarehouse(id);
+                          ~~~~~~~~~~~~~~~
+
+  src/app/core/services/data.service.ts:144:3
+    144   getWarehouses(): Observable<Models.Warehouse[]> { return this.warehousesSubject.asObservable().pipe(delay(300)); }
+          ~~~~~~~~~~~~~
+    'getWarehouses' is declared here.
+
+
+Error: src/app/shared/components/card/card.component.html:2:44 - error TS2339: Property 'headerContent' does not exist on type 'CardComponent'.
+
+2   <div class="card-header" *ngIf="title || headerContent.childNodes.length > 0">
+                                             ~~~~~~~~~~~~~
+
+  src/app/shared/components/card/card.component.ts:5:16
+    5   templateUrl: './card.component.html',
+                     ~~~~~~~~~~~~~~~~~~~~~~~
+    Error occurs in the template of component CardComponent.
+
+
+

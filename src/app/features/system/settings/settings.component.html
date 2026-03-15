@@ -1,0 +1,219 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">System Settings</h1>
+    <p class="page-subtitle">Configure application settings and preferences.</p>
+  </div>
+  <button class="btn btn-primary" (click)="saveSettings()">
+    <span class="material-icons">save</span> Save Changes
+  </button>
+</div>
+
+<div class="settings-grid">
+  <div class="settings-nav">
+    <app-card>
+      <ul class="nav-menu">
+        <li class="nav-item" [class.active]="activeTab === 'profile'" (click)="setTab('profile')">
+          <span class="material-icons">business</span> Company Profile
+        </li>
+        <li class="nav-item" [class.active]="activeTab === 'appearance'" (click)="setTab('appearance')">
+          <span class="material-icons">palette</span> Appearance
+        </li>
+        <li class="nav-item" [class.active]="activeTab === 'notifications'" (click)="setTab('notifications')">
+          <span class="material-icons">notifications</span> Notifications
+        </li>
+        <li class="nav-item" [class.active]="activeTab === 'security'" (click)="setTab('security')">
+          <span class="material-icons">security</span> Security
+        </li>
+        <li class="nav-item" [class.active]="activeTab === 'localization'" (click)="setTab('localization')">
+          <span class="material-icons">language</span> Localization
+        </li>
+      </ul>
+    </app-card>
+  </div>
+
+  <div class="settings-content">
+    <app-card>
+      <!-- Profile Settings -->
+      <div *ngIf="activeTab === 'profile'">
+        <div card-header>
+          <h3 class="font-medium text-lg">Company Profile</h3>
+        </div>
+        <div class="p-4">
+          <div class="grid-form">
+            <div class="form-group col-span-2">
+              <label class="form-label">Company Name</label>
+              <input type="text" class="form-control" [(ngModel)]="profileData.companyName">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Support Email</label>
+              <input type="email" class="form-control" [(ngModel)]="profileData.email">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Support Phone</label>
+              <input type="text" class="form-control" [(ngModel)]="profileData.phone">
+            </div>
+            <div class="form-group col-span-2">
+              <label class="form-label">Address</label>
+              <textarea class="form-control" rows="3" [(ngModel)]="profileData.address"></textarea>
+            </div>
+          </div>
+          <hr class="my-6">
+          <h4 class="font-medium mb-4">System Preferences</h4>
+          <div class="grid-form">
+            <div class="form-group">
+              <label class="form-label">Timezone</label>
+              <select class="form-control" [(ngModel)]="profileData.timezone">
+                <option value="(GMT-05:00) Eastern Time (US & Canada)">(GMT-05:00) Eastern Time (US & Canada)</option>
+                <option value="(GMT-08:00) Pacific Time (US & Canada)">(GMT-08:00) Pacific Time (US & Canada)</option>
+                <option value="(GMT+00:00) UTC">(GMT+00:00) UTC</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Date Format</label>
+              <select class="form-control" [(ngModel)]="profileData.dateFormat">
+                <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+                <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+                <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Appearance Settings -->
+      <div *ngIf="activeTab === 'appearance'">
+        <div card-header>
+          <h3 class="font-medium text-lg">Appearance</h3>
+        </div>
+        <div class="p-4">
+          <div class="grid-form">
+            <div class="form-group">
+              <label class="form-label">System Theme</label>
+              <select class="form-control" [(ngModel)]="appearanceData.theme">
+                <option value="light">Light Mode</option>
+                <option value="dark">Dark Mode</option>
+                <option value="system">Auto (System Default)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Sidebar Behavior</label>
+              <select class="form-control" [(ngModel)]="appearanceData.sidebar">
+                <option value="expanded">Expanded Default</option>
+                <option value="collapsed">Collapsed Default</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Layout Style</label>
+              <select class="form-control" [(ngModel)]="appearanceData.layout">
+                <option value="fluid">Fluid (100% Width)</option>
+                <option value="boxed">Boxed</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notification Settings -->
+      <div *ngIf="activeTab === 'notifications'">
+        <div card-header>
+          <h3 class="font-medium text-lg">Notification Preferences</h3>
+        </div>
+        <div class="p-4">
+          <div class="form-group flex items-center justify-between mb-4 border-b pb-4">
+            <div>
+              <label class="font-medium">Email Alerts</label>
+              <p class="text-xs text-muted">Receive critical alerts via email</p>
+            </div>
+            <input type="checkbox" [(ngModel)]="notificationData.emailAlerts" class="form-control" style="width: auto;">
+          </div>
+          <div class="form-group flex items-center justify-between mb-4 border-b pb-4">
+            <div>
+              <label class="font-medium">SMS Notifications</label>
+              <p class="text-xs text-muted">Receive OTP and critical alerts via SMS</p>
+            </div>
+            <input type="checkbox" [(ngModel)]="notificationData.smsAlerts" class="form-control" style="width: auto;">
+          </div>
+          <div class="form-group flex items-center justify-between mb-4 border-b pb-4">
+            <div>
+              <label class="font-medium">Push Notifications</label>
+              <p class="text-xs text-muted">Web browser push notifications</p>
+            </div>
+            <input type="checkbox" [(ngModel)]="notificationData.pushNotifications" class="form-control" style="width: auto;">
+          </div>
+          <div class="form-group flex items-center justify-between">
+            <div>
+              <label class="font-medium">Weekly Digest</label>
+              <p class="text-xs text-muted">Receive a summary of system activity</p>
+            </div>
+            <input type="checkbox" [(ngModel)]="notificationData.weeklyDigest" class="form-control" style="width: auto;">
+          </div>
+        </div>
+      </div>
+
+      <!-- Security Settings -->
+      <div *ngIf="activeTab === 'security'">
+        <div card-header>
+          <h3 class="font-medium text-lg">Security Settings</h3>
+        </div>
+        <div class="p-4">
+          <div class="form-group flex items-center justify-between mb-4 border-b pb-4">
+            <div>
+              <label class="font-medium">Two-Factor Authentication (2FA)</label>
+              <p class="text-xs text-muted">Require email or SMS verification</p>
+            </div>
+            <input type="checkbox" [(ngModel)]="securityData.twoFactor" class="form-control" style="width: auto;">
+          </div>
+          <div class="grid-form">
+            <div class="form-group">
+              <label class="form-label">Password Expiry (Days)</label>
+              <input type="number" class="form-control" [(ngModel)]="securityData.passwordExpiry">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Session Idle Timeout (Minutes)</label>
+              <input type="number" class="form-control" [(ngModel)]="securityData.sessionTimeout">
+            </div>
+          </div>
+          <hr class="my-6">
+          <button class="btn btn-secondary text-danger border-danger">Reset All Passwords</button>
+        </div>
+      </div>
+
+      <!-- Localization Settings -->
+      <div *ngIf="activeTab === 'localization'">
+        <div card-header>
+          <h3 class="font-medium text-lg">Localization</h3>
+        </div>
+        <div class="p-4">
+          <div class="grid-form">
+            <div class="form-group">
+              <label class="form-label">System Language</label>
+              <select class="form-control" [(ngModel)]="localizationData.language">
+                <option value="en">English (US)</option>
+                <option value="es">Spanish</option>
+                <option value="fr">French</option>
+                <option value="hi">Hindi</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Base Currency</label>
+              <select class="form-control" [(ngModel)]="localizationData.currency">
+                <option value="USD">USD ($)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="INR">INR (₹)</option>
+              </select>
+            </div>
+            <div class="form-group col-span-2">
+              <label class="form-label">Number Formatting</label>
+              <select class="form-control" [(ngModel)]="localizationData.numberFormat">
+                <option value="comma">1,234,567.89</option>
+                <option value="period">1.234.567,89</option>
+                <option value="space">1 234 567.89</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </app-card>
+  </div>
+</div>

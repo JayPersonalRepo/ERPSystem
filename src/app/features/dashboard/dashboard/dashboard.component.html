@@ -1,0 +1,112 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Dashboard Overview</h1>
+    <p class="page-subtitle">Welcome back, here's what's happening today.</p>
+  </div>
+  <div class="actions flex gap-2">
+    <button class="btn btn-secondary">
+      <span class="material-icons">download</span> Export
+    </button>
+    <button class="btn btn-primary">
+      <span class="material-icons">add</span> New Report
+    </button>
+  </div>
+</div>
+
+<!-- KPI Cards List -->
+<div class="kpi-grid mb-4">
+  <div class="kpi-card">
+    <div class="kpi-icon bg-primary-light text-primary">
+      <span class="material-icons">attach_money</span>
+    </div>
+    <div class="kpi-content">
+      <p class="kpi-label">Total Revenue</p>
+      <h3 class="kpi-value">${{totalRevenue | number:'1.2-2'}}</h3>
+      <p class="kpi-trend text-secondary"><span class="material-icons">trending_up</span> +12% from last month</p>
+    </div>
+  </div>
+
+  <div class="kpi-card">
+    <div class="kpi-icon bg-secondary-light text-secondary">
+      <span class="material-icons">shopping_cart</span>
+    </div>
+    <div class="kpi-content">
+      <p class="kpi-label">Total Orders</p>
+      <h3 class="kpi-value">{{totalOrders}}</h3>
+      <p class="kpi-trend text-secondary"><span class="material-icons">trending_up</span> +5% from last month</p>
+    </div>
+  </div>
+
+  <div class="kpi-card">
+    <div class="kpi-icon bg-info-light text-info">
+      <span class="material-icons">people</span>
+    </div>
+    <div class="kpi-content">
+      <p class="kpi-label">Active Employees</p>
+      <h3 class="kpi-value">{{totalEmployees}}</h3>
+      <p class="kpi-trend text-muted"><span class="material-icons">remove_circle_outline</span> No change</p>
+    </div>
+  </div>
+
+  <div class="kpi-card">
+    <div class="kpi-icon bg-danger-light text-danger">
+      <span class="material-icons">warning</span>
+    </div>
+    <div class="kpi-content">
+      <p class="kpi-label">Low Stock Items</p>
+      <h3 class="kpi-value">{{lowStockItems}}</h3>
+      <p class="kpi-trend text-danger"><span class="material-icons">trending_down</span> Action needed</p>
+    </div>
+  </div>
+</div>
+
+<!-- Charts Row -->
+<div class="charts-grid mb-4">
+  <app-card title="Revenue Overview" style="grid-column: span 2;">
+    <div class="chart-container" style="height: 300px; width: 100%;">
+      <canvas #salesChart></canvas>
+    </div>
+  </app-card>
+
+  <app-card title="Inventory by Category">
+    <div class="chart-container" style="height: 300px; width: 100%; display: flex; justify-content: center;">
+      <canvas #inventoryChart></canvas>
+    </div>
+  </app-card>
+</div>
+
+<!-- Bottom Row: Activity & Notifications -->
+<div class="bottom-grid">
+  <app-card title="Recent Activity Logs">
+    <div class="timeline">
+      <div class="timeline-item" *ngFor="let log of recentAudits">
+        <div class="timeline-icon bg-primary-light text-primary">
+          <span class="material-icons">history</span>
+        </div>
+        <div class="timeline-content">
+          <p class="timeline-title"><strong>{{log.user}}</strong> - {{log.action}} in {{log.module}}</p>
+          <p class="timeline-desc">{{log.details}}</p>
+          <span class="timeline-time">{{log.timestamp | date:'shortTime'}}</span>
+        </div>
+      </div>
+    </div>
+  </app-card>
+
+  <app-card title="Announcements & Alerts">
+    <ul class="notification-list">
+      <li class="notification-item" *ngFor="let note of notifications">
+        <div class="note-icon" [ngClass]="'bg-' + note.type + '-light text-' + note.type">
+          <span class="material-icons" *ngIf="note.type==='info'">info</span>
+          <span class="material-icons" *ngIf="note.type==='warning'">warning</span>
+          <span class="material-icons" *ngIf="note.type==='success'">check_circle</span>
+          <span class="material-icons" *ngIf="note.type==='error'">error</span>
+        </div>
+        <div class="note-content">
+          <h4>{{note.title}}</h4>
+          <p>{{note.message}}</p>
+          <span class="note-time">{{note.time}}</span>
+        </div>
+      </li>
+    </ul>
+  </app-card>
+</div>

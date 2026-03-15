@@ -1,0 +1,64 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Notification Center</h1>
+    <p class="page-subtitle">View system alerts and personalized messages.</p>
+  </div>
+  <div class="flex gap-2">
+    <button class="btn btn-secondary" (click)="markAllAsRead()" [disabled]="notifications.length === 0">
+      <span class="material-icons">done_all</span> Mark All as Read
+    </button>
+    <button class="btn btn-secondary text-danger" (click)="clearAll()" [disabled]="notifications.length === 0">
+      <span class="material-icons">delete_sweep</span> Clear All
+    </button>
+  </div>
+</div>
+
+<app-card>
+  <div card-header class="flex justify-between items-center w-full">
+    <div class="tabs flex gap-4 border-b w-full" style="border-bottom: 1px solid var(--border); padding: 0 1.25rem;">
+      <button class="tab-btn"
+              [class.active]="filterStatus === 'all'"
+              (click)="setFilter('all')">
+        All Notifications 
+        <span class="badge badge-primary ml-2">{{notifications.length}}</span>
+      </button>
+      <button class="tab-btn"
+              [class.active]="filterStatus === 'unread'"
+              (click)="setFilter('unread')">
+        Unread
+      </button>
+    </div>
+  </div>
+
+  <div class="notifications-list">
+    <div *ngFor="let notif of filteredNotifications" 
+         class="notif-item" 
+         [class.unread]="!notif.isRead"
+         (click)="markAsRead(notif.id)">
+      
+      <div class="notif-icon">
+        <span class="material-icons" [ngClass]="getColorClass(notif.type)">
+          {{getIcon(notif.type)}}
+        </span>
+      </div>
+        
+      <div class="notif-content">
+        <h4 class="notif-title">{{notif.title}}</h4>
+        <p class="notif-message">{{notif.message}}</p>
+        <span class="notif-time">{{notif.date | date:'medium'}}</span>
+      </div>
+
+      <div class="notif-actions flex gap-2 items-center">
+        <div class="notif-status" *ngIf="!notif.isRead"></div>
+        <button class="btn-icon text-danger" title="Delete Notification" (click)="deleteNotification(notif.id, $event)">
+          <span class="material-icons">close</span>
+        </button>
+      </div>
+    </div>
+    
+    <div *ngIf="filteredNotifications.length === 0" class="text-center py-4 text-muted flex-center-col">
+      <span class="material-icons" style="font-size: 3rem; margin-bottom: 0.5rem; opacity: 0.5;">notifications_none</span>
+      <p>No notifications to show here.</p>
+    </div>
+  </div>
+</app-card>

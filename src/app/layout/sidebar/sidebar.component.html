@@ -1,0 +1,22 @@
+<div class="sidebar" [class.collapsed]="collapsed">
+  <div class="sidebar-header">
+    <div class="logo">
+      <span class="material-icons text-primary">layers</span>
+      <span class="logo-text" *ngIf="!collapsed">Nexus ERP</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a *ngFor="let item of menuItems" 
+       [routerLink]="item.route" 
+       routerLinkActive="active" 
+       class="nav-item">
+      <span class="material-icons-outlined nav-icon">{{item.icon}}</span>
+      <span class="nav-label" *ngIf="!collapsed">{{item.label}}</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer" *ngIf="!collapsed">
+    <div class="version">Version 2.4.0</div>
+  </div>
+</div>

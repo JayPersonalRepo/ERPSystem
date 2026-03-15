@@ -1,0 +1,45 @@
+.search-box {
+  width: 300px;
+  position: relative;
+}
+.search-icon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.search-box .form-control {
+  padding-left: 2.5rem;
+  border-radius: 9999px;
+}
+
+.filter-box {
+  width: 200px;
+}
+
+.inv-id {
+  background-color: var(--primary-light);
+  border: 1px solid var(--primary);
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius);
+  font-family: monospace;
+  font-weight: 600;
+  font-size: 0.75rem;
+  color: var(--primary);
+}
+
+.grid-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 1rem;
+}
+.col-span-2 {
+  grid-column: span 2;
+}
+
+.font-medium { font-weight: 500; }
+.text-danger { color: var(--danger); }
+.text-success { color: var(--success); }
+.text-sm { font-size: 0.875rem; }
+.text-center { text-align: center; }
+.py-4 { padding-top: 1rem; padding-bottom: 1rem; }
